@@ -34,6 +34,12 @@ Services:
 - PostgreSQL: localhost:5432
 - Nginx optionnel: `docker compose --profile proxy up --build`
 
+Si `5432` est déjà utilisé sur la machine:
+
+```bash
+POSTGRES_PUBLIC_PORT=5433 docker compose up --build
+```
+
 Le backend lance au démarrage:
 
 ```bash
