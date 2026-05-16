@@ -34,10 +34,14 @@ Services:
 - PostgreSQL: localhost:5432
 - Nginx optionnel: `docker compose --profile proxy up --build`
 
-Si `5432` est déjà utilisé sur la machine:
+Si `5432`, `8000` ou `3000` sont déjà utilisés sur la machine:
 
 ```bash
-POSTGRES_PUBLIC_PORT=5433 docker compose up --build
+POSTGRES_PUBLIC_PORT=5433 \
+BACKEND_PUBLIC_PORT=8001 \
+FRONTEND_PUBLIC_PORT=3001 \
+NUXT_PUBLIC_API_BASE=http://localhost:8001/api \
+docker compose up --build
 ```
 
 Le backend lance au démarrage:
