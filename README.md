@@ -44,6 +44,8 @@ NUXT_PUBLIC_API_BASE=http://localhost:8001/api \
 docker compose up --build
 ```
 
+Nuxt utilise `NUXT_API_BASE_INTERNAL=http://backend:8000/api` côté serveur pour les rendus SSR dans Docker.
+
 Le backend lance au démarrage:
 
 ```bash

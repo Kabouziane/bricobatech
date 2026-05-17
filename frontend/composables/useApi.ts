@@ -9,7 +9,7 @@ export const unwrapResults = <T>(payload: Paginated<T> | T[] | null | undefined)
 
 export const useApi = () => {
   const config = useRuntimeConfig()
-  const baseURL = config.public.apiBase
+  const baseURL = import.meta.server ? config.apiBaseInternal : config.public.apiBase
 
   const apiFetch = <T>(path: string, options: Parameters<typeof $fetch>[1] = {}) =>
     $fetch<T>(path, {

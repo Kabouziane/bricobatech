@@ -38,6 +38,7 @@ services:
       - .env.example
     environment:
       NUXT_PUBLIC_API_BASE: ${NUXT_PUBLIC_API_BASE:-http://localhost:8000/api}
+      NUXT_API_BASE_INTERNAL: http://backend:8000/api
     ports:
       - "${FRONTEND_PUBLIC_PORT:-3000}:3000"
     volumes:
