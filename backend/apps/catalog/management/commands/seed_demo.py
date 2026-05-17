@@ -1,5 +1,5 @@
 import os
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
@@ -10,7 +10,6 @@ from apps.blog.models import BlogPost
 from apps.catalog.models import Brand, Category, Product
 from apps.promotions.models import Promotion
 from apps.store.models import Store
-
 
 VAT_RATE = Decimal("21.00")
 

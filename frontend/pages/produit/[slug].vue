@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { CheckCircle2, ShoppingCart, Truck } from 'lucide-vue-next'
-import type { Product } from '~/types/api'
 
 const route = useRoute()
 const api = useApi()

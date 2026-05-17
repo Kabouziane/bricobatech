@@ -3,7 +3,12 @@ from rest_framework import decorators, response, viewsets
 
 from .filters import ProductFilter
 from .models import Brand, Category, Product
-from .serializers import BrandSerializer, CategorySerializer, ProductDetailSerializer, ProductListSerializer
+from .serializers import (
+    BrandSerializer,
+    CategorySerializer,
+    ProductDetailSerializer,
+    ProductListSerializer,
+)
 
 
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
