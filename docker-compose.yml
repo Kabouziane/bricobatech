@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-bricobatech}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bricobatech}
     ports:
-      - "${POSTGRES_PUBLIC_PORT:-5432}:5432"
+      - "${POSTGRES_PUBLIC_PORT:-5433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -23,7 +23,7 @@ services:
     environment:
       POSTGRES_HOST: db
     ports:
-      - "${BACKEND_PUBLIC_PORT:-8000}:8000"
+      - "${BACKEND_PUBLIC_PORT:-8001}:8000"
     volumes:
       - ./backend:/app
       - media_data:/app/media
@@ -37,10 +37,10 @@ services:
     env_file:
       - .env.example
     environment:
-      NUXT_PUBLIC_API_BASE: ${NUXT_PUBLIC_API_BASE:-http://localhost:8000/api}
+      NUXT_PUBLIC_API_BASE: ${NUXT_PUBLIC_API_BASE:-http://localhost:8001/api}
       NUXT_API_BASE_INTERNAL: http://backend:8000/api
     ports:
-      - "${FRONTEND_PUBLIC_PORT:-3000}:3000"
+      - "${FRONTEND_PUBLIC_PORT:-3001}:3000"
     volumes:
       - ./frontend:/app
       - /app/node_modules

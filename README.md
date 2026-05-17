@@ -28,19 +28,22 @@ docker compose up --build
 
 Services:
 
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000/api
-- Admin Django: http://localhost:8000/admin
-- PostgreSQL: localhost:5432
+- Frontend: http://localhost:3001
+- Backend API: http://localhost:8001/api
+- Admin Django: http://localhost:8001/admin
+- PostgreSQL: localhost:5433
 - Nginx optionnel: `docker compose --profile proxy up --build`
 
-Si `5432`, `8000` ou `3000` sont déjà utilisés sur la machine:
+Les ports internes restent standards dans Docker: Nuxt `3000`, Django `8000`, PostgreSQL `5432`.
+Les ports exposés côté Windows sont décalés pour éviter les conflits locaux fréquents.
+
+Pour revenir aux ports classiques:
 
 ```bash
-POSTGRES_PUBLIC_PORT=5433 \
-BACKEND_PUBLIC_PORT=8001 \
-FRONTEND_PUBLIC_PORT=3001 \
-NUXT_PUBLIC_API_BASE=http://localhost:8001/api \
+POSTGRES_PUBLIC_PORT=5432 \
+BACKEND_PUBLIC_PORT=8000 \
+FRONTEND_PUBLIC_PORT=3000 \
+NUXT_PUBLIC_API_BASE=http://localhost:8000/api \
 docker compose up --build
 ```
 
